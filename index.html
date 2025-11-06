@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Matematika - PLSV dan PtLSV Kelas 8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+            animation: fadeInDown 1s ease;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: slideIn 0.5s ease;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .section-title {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .sub-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .sub-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .sub-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .sub-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .content-area {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            min-height: 300px;
+        }
+        .content-area h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+        .example-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .example-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+        .example-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .example-card p {
+            line-height: 1.6;
+            color: #555;
+        }
+        .math-formula {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+        .hidden {
+            display: none;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+        .back-btn:hover {
+            background: #5a6fd8;
+        }
+        .step-by-step {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .step-by-step ol {
+            padding-left: 20px;
+        }
+        .step-by-step li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Pembelajaran Matematika</h1>
+            <p>Persamaan dan Pertidaksamaan Linear Satu Variabel - Kelas 8</p>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn" onclick="showSection('pemahaman-plsv')">Pemahaman Konsep PLSV</button>
+            <button class="nav-btn" onclick="showSection('pemodelan-plsv')">Pemodelan PLSV</button>
+            <button class="nav-btn" onclick="showSection('model-matematika-plsv')">Model Matematika PLSV</button>
+            <button class="nav-btn" onclick="showSection('penyelesaian-plsv')">Penyelesaian PLSV</button>
+            <button class="nav-btn" onclick="showSection('pemahaman-ptlsv')">Pemahaman Konsep PtLSV</button>
+            <button class="nav-btn" onclick="showSection('pemodelan-ptlsv')">Pemodelan PtLSV</button>
+            <button class="nav-btn" onclick="showSection('model-matematika-ptlsv')">Model Matematika PtLSV</button>
+            <button class="nav-btn" onclick="showSection('penyelesaian-ptlsv')">Penyelesaian PtLSV</button>
+            <!-- Tombol Asesmen Formatif PLSV -->
+            <button class="nav-btn" onclick="window.location.href=' https://arifsyarifudin.github.io/Asesmen-Formatif-PLSV/'">Asesmen Formatif PLSV</button>
+            <!-- Tombol Asesmen Formatif PtLSV -->
+            <button class="nav-btn" onclick="window.location.href=' https://arifsyarifudin.github.io/Asesmen-Formatif-PtLSV/'">Asesmen Formatif PtLSV</button>
+        </div>
+        <!-- Pemahaman Konsep PLSV -->
+        <div id="pemahaman-plsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Pemahaman Konsep PLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('pemahaman-konsep-plsv')">Pemahaman Konsep PLSV</button>
+                <button class="sub-btn" onclick="showContent('contoh-kontekstual-plsv')">8 Contoh Kontekstual PLSV</button>
+            </div>
+            <div id="pemahaman-konsep-plsv" class="content-area">
+                <h3>Pemahaman Konsep Persamaan Linear Satu Variabel</h3>
+                <div class="math-formula">
+                    ax + b = 0
+                </div>
+                <p>Persamaan Linear Satu Variabel (PLSV) adalah kalimat terbuka yang dihubungkan oleh tanda sama dengan (=) dan hanya memiliki satu variabel berpangkat satu.</p>
+                <div class="step-by-step">
+                    <h4>Ciri-ciri PLSV:</h4>
+                    <ol>
+                        <li>Berbentuk kalimat terbuka</li>
+                        <li>Memiliki tanda sama dengan (=)</li>
+                        <li>Hanya memiliki satu variabel</li>
+                        <li>Variabel berpangkat satu</li>
+                    </ol>
+                </div>
+            </div>
+            <div id="contoh-kontekstual-plsv" class="content-area hidden">
+                <h3>8 Contoh Kontekstual PLSV</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Contoh 1</h4>
+                        <p>Umur Andi sekarang 15 tahun. Jika umur Andi ditambah 5 tahun sama dengan umur Budi, maka umur Budi adalah x tahun. Persamaannya: x = 15 + 5</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 2</h4>
+                        <p>Harga 3 buku adalah Rp15.000. Jika harga satu buku adalah x rupiah, maka persamaannya: 3x = 15000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 3</h4>
+                        <p>Sebuah persegi panjang memiliki panjang 10 cm dan lebar x cm. Jika kelilingnya 30 cm, maka: 2(10 + x) = 30</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 4</h4>
+                        <p>Ali memiliki x kelereng. Setelah diberi 7 kelereng oleh temannya, jumlah kelerengnya menjadi 12. Persamaannya: x + 7 = 12</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 5</h4>
+                        <p>Seorang pedagang membeli x kg gula. Setelah terjual 3 kg, sisanya 7 kg. Persamaannya: x - 3 = 7</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 6</h4>
+                        <p>Umur Ibu 3 kali umur Ani. Jika umur Ibu 36 tahun, dan umur Ani adalah x tahun, maka: 3x = 36</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 7</h4>
+                        <p>Luas persegi dengan sisi x cm adalah 25 cm². Persamaannya: x² = 25 (disederhanakan menjadi bentuk linear jika x > 0)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 8</h4>
+                        <p>Sebuah bilangan jika dikalikan 4 dan ditambah 6 hasilnya 22. Jika bilangan tersebut adalah x, maka: 4x + 6 = 22</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Pemodelan PLSV -->
+        <div id="pemodelan-plsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Pemodelan PLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('simulasi-terbuka-plsv')">10 Simulasi Pernyataan Terbuka</button>
+                <button class="sub-btn" onclick="showContent('simulasi-tertutup-plsv')">8 Simulasi Pernyataan Tertutup</button>
+            </div>
+            <div id="simulasi-terbuka-plsv" class="content-area">
+                <h3>10 Simulasi Pemodelan Pernyataan Terbuka PLSV</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Simulasi 1</h4>
+                        <p>x + 5 = 12 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 2</h4>
+                        <p>2x - 3 = 7 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 3</h4>
+                        <p>4x + 1 = 2x + 9 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 4</h4>
+                        <p>x/2 + 3 = 8 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 5</h4>
+                        <p>3(x - 2) = 15 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 6</h4>
+                        <p>5x = 2x + 18 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 7</h4>
+                        <p>x - 7 = 2x - 15 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 8</h4>
+                        <p>6x + 4 = 4x + 16 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 9</h4>
+                        <p>x/3 - 2 = 4 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 10</h4>
+                        <p>2x + 5 = x + 12 (tergantung nilai x)</p>
+                    </div>
+                </div>
+            </div>
+            <div id="simulasi-tertutup-plsv" class="content-area hidden">
+                <h3>8 Simulasi Pemodelan Pernyataan Tertutup PLSV</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Simulasi 1</h4>
+                        <p>3 + 5 = 8 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 2</h4>
+                        <p>10 - 4 = 6 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 3</h4>
+                        <p>2 × 7 = 14 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 4</h4>
+                        <p>15 ÷ 3 = 5 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 5</h4>
+                        <p>8 + 2 ≠ 9 (salah)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 6</h4>
+                        <p>20 - 8 = 15 (salah)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 7</h4>
+                        <p>4 × 6 = 20 (salah)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 8</h4>
+                        <p>18 ÷ 2 ≠ 8 (salah)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Model Matematika PLSV -->
+        <div id="model-matematika-plsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Model Matematika PLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('soal-cerita-plsv')">8 Model Matematika dari Soal Cerita</button>
+                <button class="sub-btn" onclick="showContent('masalah-kontekstual-plsv')">8 Model PLSV dari Masalah Kontekstual</button>
+            </div>
+            <div id="soal-cerita-plsv" class="content-area">
+                <h3>8 Model Matematika PLSV dari Soal Cerita</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Soal 1</h4>
+                        <p>Umur Andi 5 tahun lebih tua dari Budi. Jika jumlah umur mereka 25 tahun, model matematikanya: x + (x + 5) = 25</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 2</h4>
+                        <p>Harga 3 buku dan 2 pensil adalah Rp14.000. Jika harga pensil Rp2.000, modelnya: 3x + 2(2000) = 14000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 3</h4>
+                        <p>Lebar persegi panjang 3 cm kurang dari panjangnya. Jika keliling 26 cm, modelnya: 2(x + (x - 3)) = 26</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 4</h4>
+                        <p>Seorang anak memiliki x permen. Setelah membagikan 4 permen, sisanya 11. Modelnya: x - 4 = 11</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 5</h4>
+                        <p>Sebuah bilangan jika ditambah 8 hasilnya 15. Modelnya: x + 8 = 15</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 6</h4>
+                        <p>Harga 2 kg apel dan 3 kg jeruk adalah Rp45.000. Jika jeruk Rp8.000/kg, modelnya: 2x + 3(8000) = 45000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 7</h4>
+                        <p>Umur ibu 4 kali umur anaknya. Jika selisih umur mereka 27 tahun, modelnya: 4x - x = 27</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 8</h4>
+                        <p>Sebuah bilangan jika dikali 3 dan ditambah 5 hasilnya 20. Modelnya: 3x + 5 = 20</p>
+                    </div>
+                </div>
+            </div>
+            <div id="masalah-kontekstual-plsv" class="content-area hidden">
+                <h3>8 Model PLSV dari Masalah Kontekstual</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Masalah 1</h4>
+                        <p>Pembagian warisan: x + 2x = 30000000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 2</h4>
+                        <p>Pembelian barang: 5x + 3000 = 23000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 3</h4>
+                        <p>Umur keluarga: x + (x + 5) + (x + 10) = 45</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 4</h4>
+                        <p>Penghasilan: 2x - 1000000 = 3000000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 5</h4>
+                        <p>Luas tanah: x(x + 4) = 45 (disederhanakan)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 6</h4>
+                        <p>Tabungan: x + 500000 = 2000000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 7</h4>
+                        <p>Biaya produksi: 10x + 50000 = 150000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 8</h4>
+                        <p>Jarak tempuh: 60x = 180</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Penyelesaian PLSV -->
+        <div id="penyelesaian-plsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Penyelesaian PLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('penjumlahan-pengurangan-plsv')">8 Contoh Penjumlahan & Pengurangan</button>
+                <button class="sub-btn" onclick="showContent('perkalian-pembagian-plsv')">8 Contoh Perkalian & Pembagian</button>
+            </div>
+            <div id="penjumlahan-pengurangan-plsv" class="content-area">
+                <h3>8 Contoh Penyelesaian PLSV dengan Penjumlahan & Pengurangan</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Contoh 1</h4>
+                        <p>x + 5 = 12<br>
+                        x = 12 - 5<br>
+                        x = 7</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 2</h4>
+                        <p>x - 8 = 15<br>
+                        x = 15 + 8<br>
+                        x = 23</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 3</h4>
+                        <p>x + 3 = 7 + 5<br>
+                        x + 3 = 12<br>
+                        x = 9</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 4</h4>
+                        <p>2x + 5 = x + 12<br>
+                        2x - x = 12 - 5<br>
+                        x = 7</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 5</h4>
+                        <p>3x - 7 = 2x + 5<br>
+                        3x - 2x = 5 + 7<br>
+                        x = 12</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 6</h4>
+                        <p>x + 10 = 25 - 5<br>
+                        x + 10 = 20<br>
+                        x = 20 - 10<br>
+                        x = 10</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 7</h4>
+                        <p>4x - 3 = 3x + 8<br>
+                        4x - 3x = 8 + 3<br>
+                        x = 11</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 8</h4>
+                        <p>x - 6 = 14 - 10<br>
+                        x - 6 = 4<br>
+                        x = 4 + 6<br>
+                        x = 10</p>
+                    </div>
+                </div>
+            </div>
+            <div id="perkalian-pembagian-plsv" class="content-area hidden">
+                <h3>8 Contoh Penyelesaian PLSV dengan Perkalian & Pembagian</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Contoh 1</h4>
+                        <p>3x = 15<br>
+                        x = 15 ÷ 3<br>
+                        x = 5</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 2</h4>
+                        <p>x ÷ 4 = 6<br>
+                        x = 6 × 4<br>
+                        x = 24</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 3</h4>
+                        <p>5x = 2x + 15<br>
+                        5x - 2x = 15<br>
+                        3x = 15<br>
+                        x = 5</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 4</h4>
+                        <p>2x ÷ 3 = 8<br>
+                        2x = 8 × 3<br>
+                        2x = 24<br>
+                        x = 12</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 5</h4>
+                        <p>4(x + 2) = 24<br>
+                        4x + 8 = 24<br>
+                        4x = 16<br>
+                        x = 4</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 6</h4>
+                        <p>x ÷ 5 + 3 = 7<br>
+                        x ÷ 5 = 4<br>
+                        x = 20</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 7</h4>
+                        <p>6x = 36<br>
+                        x = 6</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 8</h4>
+                        <p>8x ÷ 2 = 20<br>
+                        4x = 20<br>
+                        x = 5</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Pemahaman Konsep PtLSV -->
+        <div id="pemahaman-ptlsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Pemahaman Konsep PtLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('pemahaman-konsep-ptlsv')">Pemahaman Konsep PtLSV</button>
+                <button class="sub-btn" onclick="showContent('contoh-kontekstual-ptlsv')">8 Contoh Kontekstual PtLSV</button>
+            </div>
+            <div id="pemahaman-konsep-ptlsv" class="content-area">
+                <h3>Pemahaman Konsep Pertidaksamaan Linear Satu Variabel</h3>
+                <div class="math-formula">
+                    ax + b < 0  atau  ax + b > 0  atau  ax + b ≤ 0  atau  ax + b ≥ 0
+                </div>
+                <p>Pertidaksamaan Linear Satu Variabel (PtLSV) adalah kalimat terbuka yang menggunakan tanda pertidaksamaan (<, >, ≤, ≥) dan hanya memiliki satu variabel berpangkat satu.</p>
+                <div class="step-by-step">
+                    <h4>Ciri-ciri PtLSV:</h4>
+                    <ol>
+                        <li>Berbentuk kalimat terbuka</li>
+                        <li>Menggunakan tanda pertidaksamaan</li>
+                        <li>Hanya memiliki satu variabel</li>
+                        <li>Variabel berpangkat satu</li>
+                    </ol>
+                </div>
+            </div>
+            <div id="contoh-kontekstual-ptlsv" class="content-area hidden">
+                <h3>8 Contoh Kontekstual PtLSV</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Contoh 1</h4>
+                        <p>Umur Andi kurang dari 18 tahun: x < 18</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 2</h4>
+                        <p>Harga buku paling banyak Rp10.000: x ≤ 10000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 3</h4>
+                        <p>Siswa harus mendapat nilai lebih dari 75: x > 75</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 4</h4>
+                        <p>Berat badan minimal 45 kg: x ≥ 45</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 5</h4>
+                        <p>Jumlah penjualan tidak lebih dari 100 unit: x ≤ 100</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 6</h4>
+                        <p>Suhu di atas 25°C: x > 25</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 7</h4>
+                        <p>Kecepatan kendaraan tidak boleh melebihi 60 km/jam: x ≤ 60</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 8</h4>
+                        <p>Tabungan minimal Rp500.000: x ≥ 500000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Pemodelan PtLSV -->
+        <div id="pemodelan-ptlsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Pemodelan PtLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('simulasi-terbuka-ptlsv')">10 Simulasi Pernyataan Terbuka</button>
+                <button class="sub-btn" onclick="showContent('simulasi-tertutup-ptlsv')">8 Simulasi Pernyataan Tertutup</button>
+            </div>
+            <div id="simulasi-terbuka-ptlsv" class="content-area">
+                <h3>10 Simulasi Pemodelan Pernyataan Terbuka PtLSV</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Simulasi 1</h4>
+                        <p>x + 3 > 7 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 2</h4>
+                        <p>2x - 5 < 9 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 3</h4>
+                        <p>4x + 1 ≥ 2x + 9 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 4</h4>
+                        <p>x/2 - 3 ≤ 4 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 5</h4>
+                        <p>3(x - 2) > 15 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 6</h4>
+                        <p>5x ≤ 2x + 18 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 7</h4>
+                        <p>x - 7 ≥ 2x - 15 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 8</h4>
+                        <p>6x + 4 < 4x + 16 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 9</h4>
+                        <p>x/3 + 2 > 5 (tergantung nilai x)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 10</h4>
+                        <p>2x + 5 ≤ x + 12 (tergantung nilai x)</p>
+                    </div>
+                </div>
+            </div>
+            <div id="simulasi-tertutup-ptlsv" class="content-area hidden">
+                <h3>8 Simulasi Pemodelan Pernyataan Tertutup PtLSV</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Simulasi 1</h4>
+                        <p>5 < 8 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 2</h4>
+                        <p>10 > 7 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 3</h4>
+                        <p>3 ≤ 3 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 4</h4>
+                        <p>9 ≥ 6 (benar)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 5</h4>
+                        <p>4 > 7 (salah)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 6</h4>
+                        <p>2 < 1 (salah)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 7</h4>
+                        <p>5 ≥ 8 (salah)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Simulasi 8</h4>
+                        <p>6 ≤ 4 (salah)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Model Matematika PtLSV -->
+        <div id="model-matematika-ptlsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Model Matematika PtLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('soal-cerita-ptlsv')">8 Model Matematika dari Soal Cerita</button>
+                <button class="sub-btn" onclick="showContent('masalah-kontekstual-ptlsv')">10 Model PtLSV dari Masalah Kontekstual</button>
+            </div>
+            <div id="soal-cerita-ptlsv" class="content-area">
+                <h3>8 Model Matematika PtLSV dari Soal Cerita</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Soal 1</h4>
+                        <p>Umur Andi lebih dari 15 tahun: x > 15</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 2</h4>
+                        <p>Harga barang paling banyak Rp50.000: x ≤ 50000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 3</h4>
+                        <p>Siswa harus mendapat nilai tidak kurang dari 70: x ≥ 70</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 4</h4>
+                        <p>Jumlah uang kurang dari Rp100.000: x < 100000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 5</h4>
+                        <p>Kecepatan mobil tidak boleh melebihi 80 km/jam: x ≤ 80</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 6</h4>
+                        <p>Suhu ruangan harus di atas 20°C: x > 20</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 7</h4>
+                        <p>Berat maksimum koper 23 kg: x ≤ 23</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Soal 8</h4>
+                        <p>Umur minimal untuk mengemudi 17 tahun: x ≥ 17</p>
+                    </div>
+                </div>
+            </div>
+            <div id="masalah-kontekstual-ptlsv" class="content-area hidden">
+                <h3>10 Model PtLSV dari Masalah Kontekstual</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Masalah 1</h4>
+                        <p>Penghasilan: x ≥ 3000000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 2</h4>
+                        <p>Pengeluaran: x ≤ 2000000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 3</h4>
+                        <p>Nilai ujian: x > 75</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 4</h4>
+                        <p>Umur: x < 65</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 5</h4>
+                        <p>Jumlah produksi: x ≥ 1000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 6</h4>
+                        <p>Biaya operasional: x ≤ 5000000</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 7</h4>
+                        <p>Kapasitas: x ≤ 200</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 8</h4>
+                        <p>Target penjualan: x > 500</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 9</h4>
+                        <p>Stok barang: x ≥ 50</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Masalah 10</h4>
+                        <p>Waktu pengerjaan: x ≤ 8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Penyelesaian PtLSV -->
+        <div id="penyelesaian-ptlsv" class="content-section">
+            <button class="back-btn" onclick="showSection('menu')">← Kembali ke Menu Utama</button>
+            <h2 class="section-title">Penyelesaian PtLSV</h2>
+            <div class="sub-menu">
+                <button class="sub-btn active" onclick="showContent('penjumlahan-pengurangan-ptlsv')">8 Contoh Penjumlahan & Pengurangan</button>
+                <button class="sub-btn" onclick="showContent('perkalian-pembagian-ptlsv')">8 Contoh Perkalian & Pembagian</button>
+            </div>
+            <div id="penjumlahan-pengurangan-ptlsv" class="content-area">
+                <h3>8 Contoh Penyelesaian PtLSV dengan Penjumlahan & Pengurangan</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Contoh 1</h4>
+                        <p>x + 5 > 12<br>
+                        x > 12 - 5<br>
+                        x > 7</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 2</h4>
+                        <p>x - 8 < 15<br>
+                        x < 15 + 8<br>
+                        x < 23</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 3</h4>
+                        <p>x + 3 ≥ 7 + 5<br>
+                        x + 3 ≥ 12<br>
+                        x ≥ 9</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 4</h4>
+                        <p>2x + 5 < x + 12<br>
+                        2x - x < 12 - 5<br>
+                        x < 7</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 5</h4>
+                        <p>3x - 7 ≤ 2x + 5<br>
+                        3x - 2x ≤ 5 + 7<br>
+                        x ≤ 12</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 6</h4>
+                        <p>x + 10 ≥ 25 - 5<br>
+                        x + 10 ≥ 20<br>
+                        x ≥ 10</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 7</h4>
+                        <p>4x - 3 > 3x + 8<br>
+                        4x - 3x > 8 + 3<br>
+                        x > 11</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 8</h4>
+                        <p>x - 6 ≤ 14 - 10<br>
+                        x - 6 ≤ 4<br>
+                        x ≤ 10</p>
+                    </div>
+                </div>
+            </div>
+            <div id="perkalian-pembagian-ptlsv" class="content-area hidden">
+                <h3>8 Contoh Penyelesaian PtLSV dengan Perkalian & Pembagian</h3>
+                <div class="example-list">
+                    <div class="example-card">
+                        <h4>Contoh 1</h4>
+                        <p>3x > 15<br>
+                        x > 5</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 2</h4>
+                        <p>x ÷ 4 < 6<br>
+                        x < 24</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 3</h4>
+                        <p>5x ≥ 2x + 15<br>
+                        3x ≥ 15<br>
+                        x ≥ 5</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 4</h4>
+                        <p>2x ÷ 3 ≤ 8<br>
+                        2x ≤ 24<br>
+                        x ≤ 12</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 5</h4>
+                        <p>4(x + 2) < 24<br>
+                        4x + 8 < 24<br>
+                        4x < 16<br>
+                        x < 4</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 6</h4>
+                        <p>x ÷ 5 + 3 > 7<br>
+                        x ÷ 5 > 4<br>
+                        x > 20</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 7</h4>
+                        <p>-2x < 10<br>
+                        x > -5 (tanda berubah karena dibagi bilangan negatif)</p>
+                    </div>
+                    <div class="example-card">
+                        <h4>Contoh 8</h4>
+                        <p>6x ÷ 2 ≥ 18<br>
+                        3x ≥ 18<br>
+                        x ≥ 6</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            // Tampilkan section yang dipilih
+            if (sectionId === 'menu') {
+                // Tidak ada section aktif untuk menu utama
+            } else {
+                document.getElementById(sectionId).classList.add('active');
+            }
+        }
+        function showContent(contentId) {
+            // Sembunyikan semua content area
+            const contentAreas = document.querySelectorAll('.content-area');
+            contentAreas.forEach(area => {
+                area.classList.add('hidden');
+            });
+            // Aktifkan button yang sesuai
+            const buttons = document.querySelectorAll('.sub-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Cari button yang sesuai dan aktifkan
+            event.target.classList.add('active');
+            // Tampilkan content yang dipilih
+            document.getElementById(contentId).classList.remove('hidden');
+        }
+        // Tampilkan menu utama secara default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('menu');
+        });
+    </script>
+</body>
+</html>
